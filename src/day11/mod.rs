@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 
 fn part_1(input: &str) -> usize {
     let (mut monkeys, mut item_queue) = parse(input);
-    iterate(&mut monkeys, 20, &mut item_queue, |x| (x / 3) as usize);
+    iterate(&mut monkeys, 20, &mut item_queue, |x| x / 3);
     process_result(monkeys)
 }
 
@@ -135,7 +135,7 @@ impl Monkey {
         let mut item = self.items.pop_front().unwrap();
         item = self.inspect.inspect(item);
         item = manage_worry(item);
-        let monkey = if (item % self.test_value) == 0 {
+        let monkey = if item.is_multiple_of(self.test_value) {
             self.monkey_true
         } else {
             self.monkey_false

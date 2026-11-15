@@ -35,7 +35,7 @@ fn compare_packets(left: &Packet, right: &Packet) -> Ordering {
     }
 }
 
-#[derive(Debug, Eq, Ord)]
+#[derive(Debug, Eq)]
 enum Packet {
     List(Vec<Packet>),
     Number(u8),
@@ -43,13 +43,19 @@ enum Packet {
 
 impl PartialEq<Self> for Packet {
     fn eq(&self, other: &Self) -> bool {
-        compare_packets(&self, &other) == Ordering::Equal
+        compare_packets(self, other) == Ordering::Equal
     }
 }
 
 impl PartialOrd for Packet {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Option::from(compare_packets(&self, &other))
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Packet {
+    fn cmp(&self, other: &Self) -> Ordering {
+        compare_packets(self, other)
     }
 }
 
@@ -99,8 +105,6 @@ fn parse_packet(packet: &mut Peekable<impl Iterator<Item = char>>) -> Packet {
     packet.next().unwrap();
     Packet::List(list)
 }
-
-fn sorting_wrapper() {}
 
 #[cfg(test)]
 mod test {

@@ -5,7 +5,7 @@ use std::io::{BufRead, BufReader};
 fn parse_input(filename: &str) -> impl Iterator<Item = String> {
     BufReader::new(File::open(String::from("src/day03/") + filename).unwrap())
         .lines()
-        .flatten()
+        .map_while(Result::ok)
 }
 
 fn part_2(filename: &str) -> usize {

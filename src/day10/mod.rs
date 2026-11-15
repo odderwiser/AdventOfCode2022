@@ -3,21 +3,20 @@ use itertools::Itertools;
 fn part_1(input: &str) -> i32 {
     let mut x_reg = 1;
     let mut cycles = 1;
-    let values = vec![20, 60, 100, 140, 180, 220];
+    let values = [20, 60, 100, 140, 180, 220];
     let mut res: i32 = 0;
-    input.lines().map(|x| Instr::new(x)).for_each(|x| {
+    input.lines().map(Instr::new).for_each(|x| {
         let cycle = x.get_timing();
         let outcome = x.get_value();
         let new_x = x_reg + outcome;
         if let Some(value) = values
             .iter()
-            .filter(|y| &&cycles < y && &(cycles + cycle) >= y)
-            .next()
+            .find(|y| &&cycles < y && &(cycles + cycle) >= y)
         {
             if &(cycle + cycles) > value {
-                res += (*value as i32 * x_reg);
+                res += *value as i32 * x_reg;
             } else {
-                res += *value as i32 * new_x as i32;
+                res += *value as i32 * new_x;
             }
         }
         cycles += cycle;
@@ -30,7 +29,7 @@ fn part_2(input: &str) -> String {
     let mut x_reg = 1;
     let mut cycles = 1;
     let mut res = String::new();
-    input.lines().map(|x| Instr::new(x)).for_each(|x| {
+    input.lines().map(Instr::new).for_each(|x| {
         let cycle = x.get_timing();
         for i in cycles..(cycles + cycle) {
             if is_pixel_sprite(i - 1, x_reg) {
@@ -63,7 +62,7 @@ impl Instr {
         match input {
             x if x.starts_with("noop") => Instr::NoOp,
             x if x.starts_with("addx") => {
-                let (a, b) = x.split_whitespace().collect_tuple().unwrap();
+                let (_, b) = x.split_whitespace().collect_tuple().unwrap();
                 Instr::AddX(b.parse::<i32>().unwrap())
             }
             _ => unreachable!("Invalid instruction!"),

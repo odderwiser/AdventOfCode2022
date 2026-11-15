@@ -9,7 +9,7 @@ fn part_1(input: &str) -> usize {
         .lines()
         .enumerate()
         .map(|(y, line)| {
-            if let Some((x, z)) = line.chars().enumerate().find(|(x, z)| *z == 'S') {
+            if let Some((x, _)) = line.chars().enumerate().find(|(_, z)| *z == 'S') {
                 start = (x, y);
             }
             line.chars()
@@ -25,7 +25,7 @@ fn part_1(input: &str) -> usize {
 
 fn dijkstra<'a>(
     queue: &mut PriorityQueue<&'a Pos, Reverse<usize>>,
-    lined: &'a Vec<Vec<Pos>>,
+    lined: &'a [Vec<Pos>],
 ) -> Option<usize> {
     let mut visited: HashSet<&(usize, usize)> = HashSet::new();
     queue.iter().for_each(|x| {
@@ -40,7 +40,7 @@ fn dijkstra<'a>(
         let dirs_list = place.0.get_dir(lined.len(), lined[0].len());
         for (x, y) in dirs_list {
             let pos = &lined[y][x];
-            if !visited.contains(&pos.coords) && place.0.is_reachable(&pos) {
+            if !visited.contains(&pos.coords) && place.0.is_reachable(pos) {
                 queue.push(pos, Reverse(place.1 .0 + 1));
                 visited.insert(&pos.coords);
             }
@@ -64,11 +64,11 @@ fn part_2(input: &str) -> usize {
     for line in lined.as_slice() {
         for pos in line {
             if pos.height == 'a' {
-                queue.push(&pos, Reverse(0));
+                queue.push(pos, Reverse(0));
             }
         }
     }
-    return dijkstra(&mut queue, &lined).unwrap();
+    dijkstra(&mut queue, &lined).unwrap()
 }
 
 #[derive(PartialEq, Eq, Hash, Copy, Clone, Debug)]
@@ -87,7 +87,7 @@ impl Pos {
 
     fn is_reachable(&self, other: &Pos) -> bool {
         match (self.height, other.height) {
-            ('S', a) => a as u8 <= 'b' as u8,
+            ('S', a) => a as u8 <= b'b',
             (z, 'E') => z == 'z' || z == 'y',
             (from, to) => from as u8 >= to as u8 || to as u8 - from as u8 <= 1,
         }

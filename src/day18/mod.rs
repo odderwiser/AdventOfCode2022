@@ -1,6 +1,5 @@
 use itertools::Itertools;
 use std::collections::{HashSet, VecDeque};
-use std::convert::identity;
 use std::hash::Hash;
 
 fn part_1(input: &str) -> usize {
@@ -49,16 +48,16 @@ fn part_2_debug(cubes: &HashSet<Cube>, water: &HashSet<Cube>) -> Vec<(Cube, usiz
 
 fn part_2(input: &str) -> usize {
     let cubes: HashSet<Cube> = HashSet::from_iter(input.lines().map(Cube::new));
-    let max_vec = vec![
+    let max_vec = [
         cubes.iter().map(|x| x.x).max().unwrap() + 1,
         cubes.iter().map(|x| x.y).max().unwrap() + 1,
         cubes.iter().map(|x| x.z).max().unwrap() + 1,
     ];
     let mut water: HashSet<Cube> = HashSet::new();
     let mut queue = VecDeque::new();
-    for i in vec![-1, max_vec[0]] {
-        for j in vec![-1, max_vec[1]] {
-            for k in vec![-1, max_vec[2]] {
+    for i in [-1, max_vec[0]] {
+        for j in [-1, max_vec[1]] {
+            for k in [-1, max_vec[2]] {
                 queue.push_back(Cube::from(i, j, k));
             }
         }
@@ -69,8 +68,8 @@ fn part_2(input: &str) -> usize {
         for adjacent_cube in cube.get_directions() {
             if adjacent_cube.to_vec().iter().any(|x| x < &-1)
                 || (0..3)
-                    .map(|x| adjacent_cube.to_vec()[x] > max_vec[x])
-                    .any(identity)
+                    .any(|x| adjacent_cube.to_vec()[x] > max_vec[x])
+
             {
                 continue;
             }
@@ -129,8 +128,8 @@ impl Cube {
         Cube::from(coords.0, coords.1, coords.2)
     }
 
-    fn to_vec(&self) -> Vec<isize> {
-        return vec![self.x, self.y, self.z];
+    fn to_vec(self) -> Vec<isize> {
+        vec![self.x, self.y, self.z]
     }
 
     fn get_directions(&self) -> Vec<Cube> {

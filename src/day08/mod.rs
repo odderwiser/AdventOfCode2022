@@ -57,7 +57,7 @@ impl Tree {
     }
 
     fn is_visible(&self) -> bool {
-        return self.visible;
+        self.visible
     }
 
     fn visible(&mut self) {

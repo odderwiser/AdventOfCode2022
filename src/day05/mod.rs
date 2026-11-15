@@ -5,6 +5,9 @@ use itertools::Itertools;
 use regex::Regex;
 use std::collections::VecDeque;
 
+type Cargo = Vec<VecDeque<char>>;
+type Action = (usize, usize, usize);
+
 fn make_result(stacks: Vec<VecDeque<char>>) -> String {
     let mut result: Vec<char> = Vec::new();
     stacks
@@ -49,8 +52,8 @@ fn parse_stacks(input: &str) -> Vec<VecDeque<char>> {
 fn parse_input(
     input: &str,
 ) -> (
-    Vec<VecDeque<char>>,
-    Box<dyn Iterator<Item = (usize, usize, usize)> + '_>,
+    Cargo,
+    Box<dyn Iterator<Item = Action> + '_>,
 ) {
     let (stack, moves) = input.split("\n\n").tuples().next().unwrap();
     let stacks: Vec<VecDeque<char>> = parse_stacks(stack);
