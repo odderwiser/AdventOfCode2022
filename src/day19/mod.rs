@@ -77,26 +77,11 @@ impl SolutionSpace {
         self.final_states.contains(&(collectors, products))
     }
 
-    fn solve(&mut self, last_round: u8) {
+    fn solve(&mut self, total_steps: u8) {
         self.states
-            .push(State::new([1, 0, 0, 0], last_round, &self.blueprint));
+            .push(State::new([1, 0, 0, 0], total_steps, &self.blueprint));
 
         while let Some(current_state) = self.states.pop() {
-            if current_state.get_value() > 0 {
-                let state_prediction = current_state.value_prediction();
-                if self.prediction_values[(last_round - current_state.steps_remaining) as usize]
-                    < state_prediction
-                {
-                    self.prediction_values[(last_round - current_state.steps_remaining) as usize] =
-                        state_prediction;
-                } else if (state_prediction as f32)
-                    < self.prediction_values[(last_round - current_state.steps_remaining) as usize]
-                        as f32
-                        * 0.7
-                {
-                    continue;
-                }
-            }
             for new_state in self.generate_from_state(&current_state) {
                 self.total_states += 1;
 
@@ -107,6 +92,17 @@ impl SolutionSpace {
                             .insert((new_state.collectors, new_state.inventory));
                     }
                 } else {
+                    if new_state.get_value() > 0 {
+                        let state_prediction = new_state.value_prediction();
+                        let current_step = total_steps - new_state.steps_remaining;
+                        if self.prediction_values[current_step as usize] < state_prediction {
+                            self.prediction_values[current_step as usize] = state_prediction;
+                        } else if (state_prediction as f32)
+                            < self.prediction_values[current_step as usize] as f32 * 0.729927 //nice palindrome
+                        {
+                            continue;
+                        }
+                    }
                     self.states.push(new_state);
                 }
             }
