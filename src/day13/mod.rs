@@ -62,7 +62,7 @@ impl Ord for Packet {
 fn part_2(input: &str) -> usize {
     let dividers = String::from("[[2]]\n[[6]]");
     let divider_packets = dividers.lines().map(parse_package).collect::<Vec<Packet>>();
-    let packets = dividers
+    dividers
         .add("\n\n")
         .add(input)
         .split("\n\n")
@@ -71,9 +71,7 @@ fn part_2(input: &str) -> usize {
         .enumerate()
         .filter(|x| divider_packets.contains(&x.1))
         .map(|x| x.0 + 1)
-        .product();
-
-    packets
+        .product()
 }
 
 fn parse_package(packet: &str) -> Packet {
