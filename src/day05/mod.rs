@@ -49,12 +49,7 @@ fn parse_stacks(input: &str) -> Vec<VecDeque<char>> {
     stacks
 }
 
-fn parse_input(
-    input: &str,
-) -> (
-    Cargo,
-    Box<dyn Iterator<Item = Action> + '_>,
-) {
+fn parse_input(input: &str) -> (Cargo, Box<dyn Iterator<Item = Action> + '_>) {
     let (stack, moves) = input.split("\n\n").tuples().next().unwrap();
     let stacks: Vec<VecDeque<char>> = parse_stacks(stack);
     (stacks, parse_moves(moves))

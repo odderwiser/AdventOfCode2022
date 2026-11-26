@@ -1,4 +1,4 @@
-use crate::day08::{compute, Tree};
+use crate::day08::{Tree, compute};
 
 pub fn part_2(input: &str) -> usize {
     compute(input, traverse)

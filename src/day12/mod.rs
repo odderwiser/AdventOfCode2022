@@ -34,14 +34,14 @@ fn dijkstra<'a>(
     while queue.peek().is_some() {
         let place = queue.pop().unwrap();
         if place.0.height == 'E' {
-            return Some(place.1 .0);
+            return Some(place.1.0);
         }
         visited.insert(&place.0.coords);
         let dirs_list = place.0.get_dir(lined.len(), lined[0].len());
         for (x, y) in dirs_list {
             let pos = &lined[y][x];
             if !visited.contains(&pos.coords) && place.0.is_reachable(pos) {
-                queue.push(pos, Reverse(place.1 .0 + 1));
+                queue.push(pos, Reverse(place.1.0 + 1));
                 visited.insert(&pos.coords);
             }
         }

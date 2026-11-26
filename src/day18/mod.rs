@@ -67,9 +67,7 @@ fn part_2(input: &str) -> usize {
         water.insert(cube);
         for adjacent_cube in cube.get_directions() {
             if adjacent_cube.to_vec().iter().any(|x| x < &-1)
-                || (0..3)
-                    .any(|x| adjacent_cube.to_vec()[x] > max_vec[x])
-
+                || (0..3).any(|x| adjacent_cube.to_vec()[x] > max_vec[x])
             {
                 continue;
             }

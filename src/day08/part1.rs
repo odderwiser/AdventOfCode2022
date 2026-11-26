@@ -1,4 +1,4 @@
-use crate::day08::{compute, Tree};
+use crate::day08::{Tree, compute};
 
 pub fn part_1(input: &str) -> usize {
     let arr = compute(input, traverse);
